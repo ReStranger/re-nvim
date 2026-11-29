@@ -95,18 +95,10 @@ return {
                 { "<leader>lh", "<cmd>LspClangdSwitchSourceHeader<cr>", desc = "Switch Source/Header (C/C++)" },
             },
             root_markers = {
-                "compile_commands.json",
-                "compile_flags.txt",
-                "configure.ac", -- AutoTools
-                "Makefile",
-                "configure.ac",
-                "configure.in",
-                "config.h.in",
-                "meson.build",
-                "meson_options.txt",
-                "build.ninja",
-                "CMakeLists.txt",
+                { "compile_commands.json", "compile_flags.txt", ".clangd" },
+                { ".clang-tidy", ".clang-format" },
                 ".git",
+                { "CMakeLists.txt", "meson.build", "Makefile", "configure.ac" },
             },
             capabilities = {
                 offsetEncoding = { "utf-8", "utf-16" },
