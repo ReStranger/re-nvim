@@ -6,6 +6,19 @@ return {
         "nvim-tree/nvim-web-devicons",
         "MunifTanjim/nui.nvim",
     },
+    config = function(_, opts)
+        local events = require "neo-tree.events"
+        local function on_move(data)
+            Snacks.rename.on_rename_file(data.source, data.destination)
+        end
+
+        opts.event_handlers = opts.event_handlers or {}
+        vim.list_extend(opts.event_handlers, {
+            { event = events.FILE_MOVED, handler = on_move },
+            { event = events.FILE_RENAMED, handler = on_move },
+        })
+        require("neo-tree").setup(opts)
+    end,
     opts = {
         sources = {
             "filesystem",
@@ -50,7 +63,7 @@ return {
                 folder_closed = "",
                 folder_open = "",
                 folder_empty = "󰜌",
-                provider = function(icon, node, state) -- default icon provider utilizes nvim-web-devicons if available
+                provider = function(icon, node) -- default icon provider utilizes nvim-web-devicons if available
                     if node.type == "file" or node.type == "terminal" then
                         local success, web_devicons = pcall(require, "nvim-web-devicons")
                         local name = node.type == "terminal" and "terminal" or node.name
