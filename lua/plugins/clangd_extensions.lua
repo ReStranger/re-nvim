@@ -5,6 +5,12 @@ return {
         inlay_hints = {
             inline = false,
         },
+        memory_usage = {
+            border = "rounded",
+        },
+        symbol_info = {
+            border = "rounded",
+        },
         ast = {
             role_icons = {
                 type = "",

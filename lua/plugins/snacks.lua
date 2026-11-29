@@ -43,7 +43,9 @@ return {
         scope = { enabled = true },
         scroll = { enabled = true },
         statuscolumn = { enabled = true },
-        terminal = {},
+        terminal = {
+            win = { border = "rounded" },
+        },
         words = { enabled = true },
     },
     keys = {
