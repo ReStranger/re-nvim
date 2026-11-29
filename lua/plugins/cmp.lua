@@ -1,7 +1,7 @@
 return {
     "saghen/blink.cmp",
     version = "1.*",
-    event = "InsertEnter",
+    event = { "InsertEnter", "CmdlineEnter" },
     dependencies = {
         "rafamadriz/friendly-snippets",
         "bydlw98/blink-cmp-env",
@@ -44,9 +44,20 @@ return {
         },
         signature = { enabled = true, window = { border = "rounded" } },
         sources = {
-            -- Добавил css_vars в default, чтобы он работал
-            default = { "latex", "git", "dictionary", "lsp", "path", "snippets", "buffer", "env" },
+            default = { "lsp", "path", "snippets", "buffer" },
+            per_filetype = {
+                gitcommit = { inherit_defaults = true, "git" },
+                octo = { inherit_defaults = true, "git" },
+                markdown = { inherit_defaults = true, "git", "latex", "dictionary" },
+                tex = { inherit_defaults = true, "latex", "dictionary" },
+                plaintex = { inherit_defaults = true, "latex", "dictionary" },
+                text = { inherit_defaults = true, "dictionary" },
+                sh = { inherit_defaults = true, "env" },
+                bash = { inherit_defaults = true, "env" },
+                zsh = { inherit_defaults = true, "env" },
+            },
             providers = {
+                lsp = { async = true },
                 env = { name = "Env", module = "blink-cmp-env" },
                 dictionary = {
                     module = "blink-cmp-dictionary",
