@@ -77,8 +77,6 @@ return {
             "hyprls",
         }
 
-        vim.lsp.enable(servers)
-
         vim.lsp.config("pyright", {
             settings = {
                 pyright = {
@@ -116,15 +114,11 @@ return {
             cmd = {
                 "clangd",
                 "--background-index",
-                "--header-insertion-decorators",
                 "--header-insertion=iwyu",
-                "--completion-style=detailed",
+                "--completion-style=bundled",
                 "--function-arg-placeholders",
                 "--fallback-style=llvm",
                 "--clang-tidy",
-                "--clang-tidy-checks=*",
-                "--compile-commands-dir=./build",
-                "--all-scopes-completion",
                 "--cross-file-rename",
                 "--pch-storage=memory",
             },
@@ -194,5 +188,7 @@ return {
                 },
             },
         })
+
+        vim.lsp.enable(servers)
     end,
 }
