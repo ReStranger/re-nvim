@@ -33,6 +33,25 @@ return {
         },
             },
         },
+        dim = {
+            enabled = true,
+            scope = {
+                min_size = 5,
+                max_size = 20,
+                siblings = true,
+            },
+            animate = {
+                enabled = vim.fn.has "nvim-0.10" == 1,
+                easing = "outQuad",
+                duration = {
+                    step = 20,
+                    total = 300,
+                },
+            },
+            filter = function(buf)
+                return vim.g.snacks_dim ~= false and vim.b[buf].snacks_dim ~= false and vim.bo[buf].buftype == ""
+            end,
+        },
         explorer = { enabled = false },
         image = { enabled = true },
         indent = { enabled = true },

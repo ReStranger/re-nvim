@@ -60,3 +60,6 @@ Snacks.keymap.set("n", "<c-n>", "<cmd>Neotree left toggle<CR>", { desc = "Neotre
 -- Profiler
 Snacks.toggle.profiler():map "<leader>pp"
 Snacks.toggle.profiler_highlights():map "<leader>ph"
+
+-- Snacks
+Snacks.toggle.dim():map "<leader>uD"
