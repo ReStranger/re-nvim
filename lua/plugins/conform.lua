@@ -14,7 +14,7 @@ return {
             c = { "clang_format" },
             cpp = { "clang_format" },
             cmake = { "cmake_format" },
-            nix = { "nixpkgs_fmt" },
+            nix = { "nixfmt" },
             markdown = { "prettierd" },
             markdown_inline = { "prettierd" },
         },
